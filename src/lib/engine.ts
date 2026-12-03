@@ -16,6 +16,8 @@ export interface CropRect {
 export interface NameDateStampOptions {
   name: string;
   dateText: string;
+  position?: "bottom" | "top";
+  fontScale?: number;
 }
 
 export interface CanvasProcessOptions {
@@ -138,21 +140,27 @@ function drawNameDateStrip(
   const dateText = stamp.dateText.trim();
   if (!nameText && !dateText) return;
 
-  const stripHeight = Math.max(28, Math.round(height * 0.18));
-  const stripY = height - stripHeight;
+  const fontScale = Math.min(1.5, Math.max(0.7, stamp.fontScale ?? 1));
+  const position = stamp.position ?? "bottom";
+  const stripHeight = Math.max(30, Math.round(height * 0.18 * (0.85 + fontScale * 0.15)));
+  const stripY = position === "top" ? 0 : height - stripHeight;
 
   ctx.fillStyle = "#FFFFFF";
   ctx.fillRect(0, stripY, width, stripHeight);
 
   ctx.strokeStyle = "#1F2937";
   ctx.lineWidth = Math.max(1, Math.round(height * 0.004));
+  const borderY = position === "top" ? stripHeight : stripY;
   ctx.beginPath();
-  ctx.moveTo(0, stripY);
-  ctx.lineTo(width, stripY);
+  ctx.moveTo(0, borderY);
+  ctx.lineTo(width, borderY);
   ctx.stroke();
 
   const lines = [nameText, dateText].filter(Boolean);
-  const baseFontSize = Math.max(9, Math.floor((stripHeight / (lines.length === 2 ? 2.4 : 1.6))));
+  const baseFontSize = Math.max(
+    9,
+    Math.floor((stripHeight / (lines.length === 2 ? 2.4 : 1.6)) * fontScale)
+  );
 
   ctx.fillStyle = "#000000";
   ctx.textAlign = "center";
@@ -160,10 +168,10 @@ function drawNameDateStrip(
   ctx.font = `700 ${baseFontSize}px Arial, Helvetica, sans-serif`;
 
   if (lines.length === 2) {
-    ctx.fillText(lines[0], width / 2, stripY + stripHeight * 0.32, width - 8);
-    ctx.fillText(lines[1], width / 2, stripY + stripHeight * 0.72, width - 8);
+    ctx.fillText(lines[0], width / 2, stripY + stripHeight * 0.32, width - 10);
+    ctx.fillText(lines[1], width / 2, stripY + stripHeight * 0.72, width - 10);
   } else {
-    ctx.fillText(lines[0], width / 2, stripY + stripHeight * 0.5, width - 8);
+    ctx.fillText(lines[0], width / 2, stripY + stripHeight * 0.5, width - 10);
   }
 }
 

@@ -13,6 +13,8 @@ export interface MultiPresetSlot {
   uploadTitle: string;
   downloadFilename: string;
   pixelOptions?: PixelOption[];
+  showFaceGuide?: boolean;
+  showNameDateControls?: boolean;
 }
 
 interface SlotStatus {
@@ -128,6 +130,8 @@ export default function MultiPresetResizer({
             uploadTitle={slot.uploadTitle}
             downloadFilename={slot.downloadFilename}
             pixelOptions={slot.pixelOptions}
+            showFaceGuide={slot.showFaceGuide}
+            showNameDateControls={slot.showNameDateControls}
             onResultChange={handleStatusChange}
           />
         </section>

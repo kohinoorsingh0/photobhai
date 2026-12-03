@@ -24,6 +24,7 @@ interface ExamResizerToolProps {
   pixelOptions?: PixelOption[];
   showFaceGuide?: boolean;
   enablePrintSheet4x6?: boolean;
+  showNameDateControls?: boolean;
   onResultChange?: (status: {
     presetId: string;
     ready: boolean;
@@ -51,6 +52,7 @@ export default function ExamResizerTool({
   pixelOptions,
   showFaceGuide = false,
   enablePrintSheet4x6 = false,
+  showNameDateControls = false,
   onResultChange,
 }: ExamResizerToolProps) {
   const [sourceImage, setSourceImage] = useState<HTMLImageElement | null>(null);
@@ -71,6 +73,13 @@ export default function ExamResizerTool({
   const [targetKb, setTargetKb] = useState<number>(preset.targetKb);
   const [brightness, setBrightness] = useState<number>(100);
   const [contrast, setContrast] = useState<number>(100);
+
+  // Optional Name & Date stamp states (used on HSSC CET & Name-Date tool)
+  const [stampEnabled, setStampEnabled] = useState<boolean>(showNameDateControls);
+  const [stampName, setStampName] = useState<string>("YOUR NAME");
+  const [stampDate, setStampDate] = useState<string>("DOP: 03-12-2026");
+  const [stampPosition, setStampPosition] = useState<"bottom" | "top">("bottom");
+  const [stampFontScale, setStampFontScale] = useState<number>(1);
 
   // Output preview state
   const [result, setResult] = useState<CompressedImageResult | null>(null);
@@ -158,6 +167,15 @@ export default function ExamResizerTool({
         fillBackground: "#FFFFFF",
         brightness,
         contrast,
+        nameDateStamp:
+          showNameDateControls && stampEnabled
+            ? {
+                name: stampName,
+                dateText: stampDate,
+                position: stampPosition,
+                fontScale: stampFontScale,
+              }
+            : undefined,
       });
       lastCanvasRef.current = canvas;
 
@@ -208,6 +226,12 @@ export default function ExamResizerTool({
     activeWidth,
     activeHeight,
     activeAspectRatio,
+    showNameDateControls,
+    stampEnabled,
+    stampName,
+    stampDate,
+    stampPosition,
+    stampFontScale,
     onResultChange,
   ]);
 
@@ -617,6 +641,108 @@ export default function ExamResizerTool({
                       );
                     })}
                   </div>
+                </div>
+              )}
+
+              {showNameDateControls && (
+                <div className="border-t border-[#0F1530]/10 pt-3 space-y-2.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-bold text-[#0F1530]">
+                      Name &amp; Date Stamp on Photo
+                    </span>
+                    <button
+                      type="button"
+                      data-testid="toggle-name-date"
+                      onClick={() => setStampEnabled((v) => !v)}
+                      className={`min-h-[44px] rounded-lg border px-3 py-1.5 text-xs font-bold ${
+                        stampEnabled
+                          ? "border-[#0F1530] bg-[#C8F542] text-[#0F1530]"
+                          : "border-[#0F1530]/20 bg-white text-[#0F1530]"
+                      }`}
+                    >
+                      {stampEnabled ? "Stamp On" : "Stamp Off"}
+                    </button>
+                  </div>
+                  {stampEnabled && (
+                    <div className="grid gap-2.5 sm:grid-cols-2">
+                      <div>
+                        <label
+                          htmlFor={`stamp-name-${preset.id}`}
+                          className="block text-[11px] font-semibold text-[#0F1530]"
+                        >
+                          Candidate Name
+                        </label>
+                        <input
+                          id={`stamp-name-${preset.id}`}
+                          data-testid="stamp-name-input"
+                          type="text"
+                          value={stampName}
+                          onChange={(e) => setStampName(e.target.value)}
+                          placeholder="RAHUL SHARMA"
+                          className="mt-1 min-h-[44px] w-full rounded-lg border border-[#0F1530]/25 bg-white px-3 text-sm font-semibold text-[#0F1530]"
+                        />
+                      </div>
+                      <div>
+                        <label
+                          htmlFor={`stamp-date-${preset.id}`}
+                          className="block text-[11px] font-semibold text-[#0F1530]"
+                        >
+                          Date of Photo (DOP)
+                        </label>
+                        <input
+                          id={`stamp-date-${preset.id}`}
+                          data-testid="stamp-date-input"
+                          type="text"
+                          value={stampDate}
+                          onChange={(e) => setStampDate(e.target.value)}
+                          placeholder="DOP: 03-12-2026"
+                          className="mt-1 min-h-[44px] w-full rounded-lg border border-[#0F1530]/25 bg-white px-3 text-sm font-semibold text-[#0F1530]"
+                        />
+                      </div>
+                      <div>
+                        <label
+                          htmlFor={`stamp-size-${preset.id}`}
+                          className="flex justify-between text-[11px] font-semibold text-[#0F1530]"
+                        >
+                          <span>Stamp Font Size</span>
+                          <span>{Math.round(stampFontScale * 100)}%</span>
+                        </label>
+                        <input
+                          id={`stamp-size-${preset.id}`}
+                          data-testid="stamp-size-range"
+                          type="range"
+                          min="0.7"
+                          max="1.4"
+                          step="0.05"
+                          value={stampFontScale}
+                          onChange={(e) => setStampFontScale(Number(e.target.value))}
+                          className="mt-2 h-6 w-full accent-[#0F1530]"
+                        />
+                      </div>
+                      <div>
+                        <span className="block text-[11px] font-semibold text-[#0F1530]">
+                          Stamp Position
+                        </span>
+                        <div className="mt-1 grid grid-cols-2 gap-2">
+                          {(["bottom", "top"] as const).map((pos) => (
+                            <button
+                              key={pos}
+                              type="button"
+                              data-testid={`stamp-pos-${pos}`}
+                              onClick={() => setStampPosition(pos)}
+                              className={`min-h-[44px] rounded-lg border px-2 text-xs font-bold capitalize ${
+                                stampPosition === pos
+                                  ? "border-[#0F1530] bg-[#C8F542] text-[#0F1530]"
+                                  : "border-[#0F1530]/20 bg-white text-[#0F1530]"
+                              }`}
+                            >
+                              {pos}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  )}
                 </div>
               )}
 
