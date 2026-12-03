@@ -485,6 +485,26 @@ export const EXAM_PRESETS: Record<string, ExamPreset> = {
     sourceUrl: "https://upsconline.nic.in",
     notes: "Min 350×350 px JPG (20–300 KB; 20–100 KB on select OTR modules). Note: recent UPSC forms may ask for triple vertical signature.",
   },
+  "image-to-pdf": {
+    id: "image-to-pdf",
+    slug: "/image-to-pdf",
+    label: "Image to PDF (A4)",
+    examName: "Exam Certificates & Marksheets (A4 PDF)",
+    examBody: "Exam Portals",
+    category: "utility",
+    kind: "pdf",
+    widthPx: 0,
+    heightPx: 0,
+    aspectRatio: 210 / 297,
+    lockAspectRatio: false,
+    minKb: 10,
+    maxKb: 5000,
+    targetKb: 200,
+    format: "image/jpeg",
+    background: "white",
+    lastChecked: "2026-12-03",
+    sourceUrl: "https://upsconline.nic.in",
+  },
 };
 
 export function getPresetById(id: string): ExamPreset | undefined {
