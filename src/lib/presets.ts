@@ -45,6 +45,8 @@ export interface ExamPreset {
   kind: ToolKind;
   widthPx: number;
   heightPx: number;
+  minWidthPx?: number;
+  minHeightPx?: number;
   aspectRatio: number;
   lockAspectRatio: boolean;
   minKb: number;
@@ -89,6 +91,30 @@ export const EXAM_PRESETS: Record<string, ExamPreset> = {
       ],
     },
     notes: "SSC forms capture the candidate photograph live via webcam/phone camera; only the signature file is uploaded.",
+  },
+  "rrb-signature": {
+    id: "rrb-signature",
+    slug: "/rrb-signature-resizer",
+    label: "RRB Signature",
+    examName: "RRB NTPC, Group D, ALP, Technician",
+    examBody: "RRB",
+    category: "railway",
+    kind: "signature",
+    widthPx: 280,
+    heightPx: 120,
+    minWidthPx: 140,
+    minHeightPx: 60,
+    aspectRatio: 140 / 60,
+    lockAspectRatio: true,
+    minKb: 30,
+    maxKb: 49,
+    targetKb: 40,
+    format: "image/jpeg",
+    background: "white",
+    lastChecked: "2026-12-03",
+    sourceUrl: "https://www.rrbapply.gov.in",
+    notes:
+      "RRB CEN 06/2026 and 07/2026 capture your photograph live inside the portal; only your scanned signature (30–49 KB, minimum 140×60 px) is uploaded.",
   },
 };
 

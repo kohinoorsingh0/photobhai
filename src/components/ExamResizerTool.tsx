@@ -133,15 +133,24 @@ export default function ExamResizerTool({
         contrast,
       });
 
+      const effectiveMinKb =
+        targetKb < preset.minKb ? Math.max(1, targetKb - 1) : preset.minKb;
+      const effectiveMaxKb =
+        targetKb > preset.maxKb ? targetKb : preset.maxKb;
+
       const compressed = await compressCanvasToTargetKb(canvas, {
         targetKb,
-        minKb: preset.minKb,
-        maxKb: preset.maxKb,
+        minKb: effectiveMinKb,
+        maxKb: effectiveMaxKb,
         format: preset.format,
       });
 
+      const withinPresetRange =
+        compressed.sizeBytes >= preset.minKb * 1024 &&
+        compressed.sizeBytes <= preset.maxKb * 1024;
+
       const nextUrl = URL.createObjectURL(compressed.blob);
-      setResult(compressed);
+      setResult({ ...compressed, withinRange: withinPresetRange });
       setPreviewUrl((prev) => {
         if (prev) URL.revokeObjectURL(prev);
         return nextUrl;
@@ -239,6 +248,17 @@ export default function ExamResizerTool({
   const vpWidth = viewportRef.current?.clientWidth || 300;
   const vpHeight = viewportRef.current?.clientHeight || Math.round(300 / preset.aspectRatio);
 
+  const sliderMinKb = Math.max(5, preset.minKb - 15);
+  const sliderMaxKb = preset.maxKb + 20;
+  const isBelowMinKb =
+    targetKb < preset.minKb || (result !== null && result.sizeBytes < preset.minKb * 1024);
+  const isAboveMaxKb =
+    targetKb > preset.maxKb || (result !== null && result.sizeBytes > preset.maxKb * 1024);
+  const dimensionsLabel =
+    preset.minWidthPx && preset.minHeightPx
+      ? `min ${preset.minWidthPx} × ${preset.minHeightPx} px (output ${preset.widthPx} × ${preset.heightPx} px)`
+      : `${preset.widthPx} × ${preset.heightPx} px`;
+
   // Compute CSS preview positioning inside the interactive crop viewport
   let imgDisplayStyle: React.CSSProperties = {};
   if (sourceImage) {
@@ -267,7 +287,7 @@ export default function ExamResizerTool({
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[#0F1530]/10 pb-3">
         <div>
           <p className="text-sm font-bold text-[#0F1530]">
-            Preset: {preset.label} ({preset.widthPx} × {preset.heightPx} px, {preset.minKb}–{preset.maxKb} KB JPG)
+            Preset: {preset.label} ({dimensionsLabel}, {preset.minKb}–{preset.maxKb} KB JPG)
           </p>
           <p className="text-xs text-[#1F2937]/80">
             100% browser-side — your file never leaves your device.
@@ -420,20 +440,39 @@ export default function ExamResizerTool({
               {/* Target KB & Paper Clarity */}
               <div className="grid gap-3 sm:grid-cols-2">
                 <div>
-                  <div className="flex justify-between text-xs font-semibold text-[#0F1530]">
-                    <label htmlFor="target-kb-range">Target Size</label>
-                    <span>{targetKb} KB</span>
+                  <div className="flex items-center justify-between gap-2 text-xs font-semibold text-[#0F1530]">
+                    <label htmlFor="target-kb-range">
+                      Target Size (Min {preset.minKb} – Max {preset.maxKb} KB)
+                    </label>
+                    <input
+                      type="number"
+                      aria-label="Target KB value"
+                      data-testid="target-kb-input"
+                      min={1}
+                      max={500}
+                      value={targetKb}
+                      onChange={(e) => {
+                        const val = Number(e.target.value);
+                        if (!Number.isNaN(val) && val > 0) setTargetKb(val);
+                      }}
+                      className="w-16 rounded border border-[#0F1530]/25 bg-white px-1.5 py-1 text-right text-xs font-bold text-[#0F1530]"
+                    />
                   </div>
                   <input
                     id="target-kb-range"
+                    data-testid="target-kb-slider"
                     type="range"
-                    min={preset.minKb}
-                    max={preset.maxKb}
+                    min={sliderMinKb}
+                    max={sliderMaxKb}
                     step="1"
-                    value={targetKb}
+                    value={Math.min(sliderMaxKb, Math.max(sliderMinKb, targetKb))}
                     onChange={(e) => setTargetKb(Number(e.target.value))}
                     className="mt-1 h-6 w-full accent-[#0F1530]"
                   />
+                  <div className="flex justify-between text-[11px] text-[#1F2937]/75">
+                    <span>Min: {preset.minKb} KB</span>
+                    <span>Max: {preset.maxKb} KB</span>
+                  </div>
                 </div>
 
                 <div>
@@ -510,6 +549,35 @@ export default function ExamResizerTool({
                   </span>
                 )}
               </div>
+
+              {(isBelowMinKb || isAboveMaxKb) && (
+                <div
+                  role="alert"
+                  data-testid="kb-limit-warning"
+                  className="mt-3 rounded-xl border border-amber-400 bg-amber-50 p-3 text-xs font-semibold text-[#0F1530]"
+                >
+                  {isBelowMinKb ? (
+                    <p>
+                      Warning: Size is below the minimum {preset.minKb} KB limit
+                      {result ? ` (${result.sizeKb} KB)` : ""}. {preset.examBody} portal rejects
+                      files under {preset.minKb} KB.
+                    </p>
+                  ) : (
+                    <p>
+                      Warning: Size exceeds the maximum {preset.maxKb} KB limit
+                      {result ? ` (${result.sizeKb} KB)` : ""}. {preset.examBody} portal rejects
+                      files over {preset.maxKb} KB.
+                    </p>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => setTargetKb(preset.targetKb)}
+                    className="mt-2 min-h-[44px] rounded-lg border border-[#0F1530]/25 bg-white px-3 py-2 text-xs font-bold text-[#0F1530] hover:bg-[#C8F542]"
+                  >
+                    Snap back to {preset.targetKb} KB
+                  </button>
+                </div>
+              )}
 
               <dl className="mt-4 grid grid-cols-3 gap-2 text-center">
                 <div className="rounded-lg bg-white p-2.5 border border-[#0F1530]/10">
