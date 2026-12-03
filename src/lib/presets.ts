@@ -547,6 +547,27 @@ export const EXAM_PRESETS: Record<string, ExamPreset> = {
     sourceUrl: "https://www.passportindia.gov.in",
     notes: "Fills background white (#FFFFFF), cleans off-white shadows, and adjusts brightness/contrast locally in browser.",
   },
+  "add-name-date": {
+    id: "add-name-date",
+    slug: "/add-name-date-on-photo",
+    label: "Name & Date Stamp Photo",
+    examName: "HSSC, UPSC, NEET & Exam Forms (Name + DOP Strip)",
+    examBody: "Exam Portals",
+    category: "utility",
+    kind: "name-date",
+    widthPx: 350,
+    heightPx: 450,
+    aspectRatio: 35 / 45,
+    lockAspectRatio: true,
+    minKb: 15,
+    maxKb: 200,
+    targetKb: 40,
+    format: "image/jpeg",
+    background: "white",
+    lastChecked: "2026-12-03",
+    sourceUrl: "https://www.hssc.gov.in",
+    notes: "Adds a clean white strip with bold black Candidate Name and Date of Photo (bottom or top, adjustable font size) directly inside your browser.",
+  },
 };
 
 export function getPresetById(id: string): ExamPreset | undefined {
