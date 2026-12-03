@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
+import { SITE_PAGES } from "@/lib/pages";
 import {
   DEFAULT_DESCRIPTION,
   DEFAULT_TITLE,
@@ -29,6 +30,11 @@ export const viewport: Viewport = {
   initialScale: 1,
   themeColor: "#0F1530",
 };
+
+const toolPages = SITE_PAGES.filter(
+  (p) => p.group !== "home" && p.group !== "legal"
+);
+const legalPages = SITE_PAGES.filter((p) => p.group === "legal");
 
 export default function RootLayout({
   children,
@@ -61,14 +67,46 @@ export default function RootLayout({
         <main className="flex-1">{children}</main>
 
         <footer className="bg-[#0F1530] text-white/80 mt-12">
-          <div className="mx-auto max-w-5xl px-4 py-8 text-sm">
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-              <p className="font-semibold text-white">
-                PhotoBhai — Exam Photo &amp; Signature Resizer
+          <div className="mx-auto max-w-5xl px-4 py-10 text-sm space-y-6">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-wide text-[#C8F542]">
+                All Exam &amp; Document Tools
               </p>
-              <p className="text-xs text-white/70">
-                Files never leave your device. No signup, no server uploads.
-              </p>
+              <ul className="mt-3 grid grid-cols-1 gap-x-4 gap-y-2 sm:grid-cols-2 lg:grid-cols-3 text-xs">
+                {toolPages.map((page) => (
+                  <li key={page.slug}>
+                    <Link
+                      href={page.slug}
+                      className="inline-flex min-h-[36px] items-center text-white/85 hover:text-[#C8F542] underline-offset-2 hover:underline"
+                    >
+                      {page.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="border-t border-white/10 pt-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <p className="font-semibold text-white">
+                  PhotoBhai — Exam Photo &amp; Signature Resizer
+                </p>
+                <p className="mt-1 text-xs text-white/70">
+                  Files never leave your device. PhotoBhai is not affiliated with SSC /
+                  UPSC / RRB / NTA or any exam body.
+                </p>
+              </div>
+              <nav aria-label="Legal and info links" className="flex flex-wrap gap-4 text-xs">
+                {legalPages.map((page) => (
+                  <Link
+                    key={page.slug}
+                    href={page.slug}
+                    className="inline-flex min-h-[44px] items-center font-semibold text-white/90 hover:text-[#C8F542] underline underline-offset-2"
+                  >
+                    {page.label}
+                  </Link>
+                ))}
+              </nav>
             </div>
           </div>
         </footer>
