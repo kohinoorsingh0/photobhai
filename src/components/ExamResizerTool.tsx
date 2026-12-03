@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   compressCanvasToTargetKb,
+  createPrintSheet4x6,
   loadImageFromFile,
   renderProcessedCanvas,
   triggerBlobDownload,
@@ -21,6 +22,8 @@ interface ExamResizerToolProps {
   uploadTitle?: string;
   downloadFilename?: string;
   pixelOptions?: PixelOption[];
+  showFaceGuide?: boolean;
+  enablePrintSheet4x6?: boolean;
   onResultChange?: (status: {
     presetId: string;
     ready: boolean;
@@ -46,6 +49,8 @@ export default function ExamResizerTool({
   uploadTitle,
   downloadFilename,
   pixelOptions,
+  showFaceGuide = false,
+  enablePrintSheet4x6 = false,
   onResultChange,
 }: ExamResizerToolProps) {
   const [sourceImage, setSourceImage] = useState<HTMLImageElement | null>(null);
@@ -73,6 +78,7 @@ export default function ExamResizerTool({
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const viewportRef = useRef<HTMLDivElement | null>(null);
+  const lastCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const pointerDragRef = useRef<{
     active: boolean;
     pointerId: number | null;
@@ -153,6 +159,7 @@ export default function ExamResizerTool({
         brightness,
         contrast,
       });
+      lastCanvasRef.current = canvas;
 
       const effectiveMinKb =
         targetKb < preset.minKb ? Math.max(1, targetKb - 1) : preset.minKb;
@@ -225,6 +232,16 @@ export default function ExamResizerTool({
     const outName =
       downloadFilename ?? `${preset.id}-${activeWidth}x${activeHeight}.jpg`;
     triggerBlobDownload(result.blob, outName);
+  };
+
+  const handleDownloadPrintSheet = async () => {
+    if (!lastCanvasRef.current) return;
+    try {
+      const sheetBlob = await createPrintSheet4x6(lastCanvasRef.current);
+      triggerBlobDownload(sheetBlob, "passport-4x6-print-sheet-8photos.jpg");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not generate 4x6 print sheet.");
+    }
   };
 
   // Pointer drag handlers (mouse + single-finger touch)
@@ -440,6 +457,42 @@ export default function ExamResizerTool({
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0 border border-dashed border-[#0F1530]/30"
                 />
+                {showFaceGuide && (
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 100 128"
+                    className="pointer-events-none absolute inset-0 h-full w-full"
+                  >
+                    <ellipse
+                      cx="50"
+                      cy="48"
+                      rx="26"
+                      ry="34"
+                      fill="none"
+                      stroke="#0F1530"
+                      strokeOpacity="0.45"
+                      strokeWidth="1.4"
+                      strokeDasharray="3 3"
+                    />
+                    <path
+                      d="M 16 126 C 18 96, 34 88, 50 88 C 66 88, 82 96, 84 126"
+                      fill="none"
+                      stroke="#0F1530"
+                      strokeOpacity="0.45"
+                      strokeWidth="1.4"
+                      strokeDasharray="3 3"
+                    />
+                    <line
+                      x1="15"
+                      y1="44"
+                      x2="85"
+                      y2="44"
+                      stroke="#0F1530"
+                      strokeOpacity="0.25"
+                      strokeWidth="0.8"
+                    />
+                  </svg>
+                )}
               </div>
             </div>
 
@@ -684,6 +737,17 @@ export default function ExamResizerTool({
               >
                 {isProcessing ? "Compressing…" : `Download ${preset.label} JPG`}
               </button>
+              {enablePrintSheet4x6 && (
+                <button
+                  type="button"
+                  data-testid="download-print-sheet"
+                  disabled={!result || isProcessing}
+                  onClick={() => void handleDownloadPrintSheet()}
+                  className="min-h-[48px] w-full rounded-xl border-2 border-[#0F1530] bg-[#0F1530] px-5 py-3 text-sm font-extrabold text-white shadow-sm transition hover:opacity-95 disabled:opacity-50"
+                >
+                  4x6 Print Sheet (8 Photos)
+                </button>
+              )}
               <p className="text-center text-xs text-[#1F2937]/80">
                 Target range: {preset.minKb}–{preset.maxKb} KB · {activeWidth} × {activeHeight} px
               </p>

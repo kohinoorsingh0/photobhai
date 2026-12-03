@@ -422,6 +422,55 @@ export async function compressCanvasToTargetKb(
   };
 }
 
+/**
+ * Builds a 4x6 inch (1800x1200 px at 300 DPI) landscape print sheet containing 8 passport photos (4x2 grid)
+ * with light-grey cut borders. Runs 100% client-side.
+ */
+export async function createPrintSheet4x6(
+  photoCanvas: HTMLCanvasElement,
+  options: { cols?: number; rows?: number; sheetWidthPx?: number; sheetHeightPx?: number } = {}
+): Promise<Blob> {
+  const cols = options.cols ?? 4;
+  const rows = options.rows ?? 2;
+  const sheetW = options.sheetWidthPx ?? 1800; // 6 inches * 300 DPI
+  const sheetH = options.sheetHeightPx ?? 1200; // 4 inches * 300 DPI
+
+  const sheet = document.createElement("canvas");
+  sheet.width = sheetW;
+  sheet.height = sheetH;
+  const ctx = sheet.getContext("2d");
+  if (!ctx) {
+    throw new Error("Canvas 2D context is not available.");
+  }
+
+  ctx.fillStyle = "#FFFFFF";
+  ctx.fillRect(0, 0, sheetW, sheetH);
+
+  // Preserve exact photo aspect; fit cleanly inside 4x2 grid with comfortable cut margins
+  const maxCellW = Math.floor((sheetW - 80) / cols);
+  const maxCellH = Math.floor((sheetH - 80) / rows);
+  const scale = Math.min(1, maxCellW / photoCanvas.width, maxCellH / photoCanvas.height);
+  const drawW = Math.round(photoCanvas.width * scale);
+  const drawH = Math.round(photoCanvas.height * scale);
+
+  const gapX = Math.floor((sheetW - drawW * cols) / (cols + 1));
+  const gapY = Math.floor((sheetH - drawH * rows) / (rows + 1));
+
+  ctx.strokeStyle = "#CBD5E1";
+  ctx.lineWidth = 2;
+
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const x = gapX + c * (drawW + gapX);
+      const y = gapY + r * (drawH + gapY);
+      ctx.drawImage(photoCanvas, x, y, drawW, drawH);
+      ctx.strokeRect(x, y, drawW, drawH);
+    }
+  }
+
+  return canvasToBlob(sheet, "image/jpeg", 0.95);
+}
+
 export function triggerBlobDownload(blob: Blob, filename: string): void {
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");

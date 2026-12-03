@@ -186,6 +186,36 @@ export const EXAM_PRESETS: Record<string, ExamPreset> = {
     lastChecked: "2026-12-03",
     sourceUrl: "https://csbc.bihar.gov.in",
   },
+  "passport-photo-35x45": {
+    id: "passport-photo-35x45",
+    slug: "/passport-size-photo-maker",
+    label: "Passport Photo (35×45 mm)",
+    examName: "Indian Passport & Exam Forms (35×45 mm)",
+    examBody: "Passport Seva / Exam Portals",
+    category: "utility",
+    kind: "photo",
+    widthPx: 413,
+    heightPx: 531,
+    aspectRatio: 413 / 531,
+    lockAspectRatio: true,
+    minKb: 20,
+    maxKb: 200,
+    targetKb: 100,
+    format: "image/jpeg",
+    background: "white",
+    dpi: 300,
+    lastChecked: "2026-12-03",
+    sourceUrl: "https://www.passportindia.gov.in",
+    conflict: {
+      field: "Print 300 DPI vs portal upload pixels",
+      summary:
+        "35 × 45 mm equals 413 × 531 px at 300 DPI for crisp studio printing, while some Passport Seva digital uploads ask for 630 × 810 px (10–250 KB) and exam portals often cap file size at 20–50 KB.",
+      variants: [
+        { label: "35 × 45 mm @ 300 DPI print standard", value: "413 × 531 px, JPG, white background" },
+        { label: "Passport Seva digital upload note", value: "630 × 810 px (same 35:45 ratio), 10–250 KB" },
+      ],
+    },
+  },
 };
 
 export function getPresetById(id: string): ExamPreset | undefined {
