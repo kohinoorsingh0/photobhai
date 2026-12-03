@@ -568,6 +568,27 @@ export const EXAM_PRESETS: Record<string, ExamPreset> = {
     sourceUrl: "https://www.hssc.gov.in",
     notes: "Adds a clean white strip with bold black Candidate Name and Date of Photo (bottom or top, adjustable font size) directly inside your browser.",
   },
+  "8th-pay-commission": {
+    id: "8th-pay-commission",
+    slug: "/8th-pay-commission-salary-calculator",
+    label: "8th Pay Commission Calculator",
+    examName: "Central Govt Pay Scenarios (Estimate Only)",
+    examBody: "8th Central Pay Commission",
+    category: "calculator",
+    kind: "calculator",
+    widthPx: 0,
+    heightPx: 0,
+    aspectRatio: 1,
+    lockAspectRatio: false,
+    minKb: 0,
+    maxKb: 0,
+    targetKb: 0,
+    format: "image/jpeg",
+    background: "white",
+    lastChecked: "2026-12-03",
+    sourceUrl: "https://doe.gov.in",
+    notes: "Estimate only. Fitment factor is not decided yet; report due around May 2027.",
+  },
 };
 
 export function getPresetById(id: string): ExamPreset | undefined {

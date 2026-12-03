@@ -20,12 +20,13 @@ interface ExamToolSectionsProps {
   preset: ExamPreset;
   breadcrumbs: BreadcrumbItem[];
   faqs: FaqItem[];
-  howToName: string;
-  howToDescription: string;
-  howToSteps: HowToStep[];
+  howToName?: string;
+  howToDescription?: string;
+  howToSteps?: HowToStep[];
   disclaimer: string;
   relatedTools: RelatedToolLink[];
   specRows: Array<{ label: string; value: string }>;
+  specHeading?: string;
   guideHeading: string;
   children: React.ReactNode;
 }
@@ -67,16 +68,20 @@ export default function ExamToolSections({
   disclaimer,
   relatedTools,
   specRows,
+  specHeading,
   guideHeading,
   children,
 }: ExamToolSectionsProps) {
   const faqSchema = faqJsonLd(faqs);
   const breadcrumbSchema = breadcrumbJsonLd(breadcrumbs);
-  const howToSchema = howToJsonLd({
-    name: howToName,
-    description: howToDescription,
-    steps: howToSteps,
-  });
+  const howToSchema =
+    howToName && howToDescription && howToSteps && howToSteps.length > 0
+      ? howToJsonLd({
+          name: howToName,
+          description: howToDescription,
+          steps: howToSteps,
+        })
+      : null;
 
   return (
     <>
@@ -88,16 +93,18 @@ export default function ExamToolSections({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchema) }}
       />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(howToSchema) }}
-      />
+      {howToSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(howToSchema) }}
+        />
+      )}
 
       {/* Spec Table */}
       <section className="mt-8 rounded-2xl border border-[#0F1530]/10 bg-white p-5 shadow-sm sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-lg font-extrabold text-[#0F1530] sm:text-xl">
-            Official {preset.examBody} Specification Summary
+            {specHeading ?? `Official ${preset.examBody} Specification Summary`}
           </h2>
           <div className="text-xs text-[#1F2937]">
             <span>Last checked: </span>
