@@ -505,6 +505,26 @@ export const EXAM_PRESETS: Record<string, ExamPreset> = {
     lastChecked: "2026-12-03",
     sourceUrl: "https://upsconline.nic.in",
   },
+  "compress-pdf-200kb": {
+    id: "compress-pdf-200kb",
+    slug: "/compress-pdf-to-200kb",
+    label: "Compress PDF to 200 KB",
+    examName: "Exam Document & Certificate PDFs (100 / 200 / 300 KB)",
+    examBody: "Exam Portals",
+    category: "utility",
+    kind: "pdf",
+    widthPx: 0,
+    heightPx: 0,
+    aspectRatio: 210 / 297,
+    lockAspectRatio: false,
+    minKb: 50,
+    maxKb: 300,
+    targetKb: 200,
+    format: "image/jpeg",
+    background: "white",
+    lastChecked: "2026-12-03",
+    sourceUrl: "https://neet.nta.nic.in",
+  },
 };
 
 export function getPresetById(id: string): ExamPreset | undefined {
