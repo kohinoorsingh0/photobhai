@@ -347,6 +347,36 @@ export const EXAM_PRESETS: Record<string, ExamPreset> = {
     lastChecked: "2026-12-03",
     sourceUrl: "https://www.hssc.gov.in",
   },
+  "up-police-signature": {
+    id: "up-police-signature",
+    slug: "/up-police-signature-resizer",
+    label: "UP Police Signature",
+    examName: "UP Police Constable & SI (UPPRPB / UPPBPB)",
+    examBody: "UP Police",
+    category: "state-police",
+    kind: "signature",
+    widthPx: 140,
+    heightPx: 60,
+    aspectRatio: 140 / 60,
+    lockAspectRatio: true,
+    minKb: 30,
+    maxKb: 50,
+    targetKb: 40,
+    format: "image/jpeg",
+    background: "white",
+    lastChecked: "2026-12-03",
+    sourceUrl: "https://uppbpb.gov.in",
+    conflict: {
+      field: "Signature KB limit across cycles",
+      summary:
+        "UP Police signature ke KB ke baare mein sites aur notices alag-alag batati hain: 5–20 KB vs 30–50 KB. Apne notification / portal par diya KB hi use karo.",
+      variants: [
+        { label: "30–50 KB portal preset (default)", value: "140 × 60 px, 30–50 KB JPG" },
+        { label: "5–20 KB OTR / Constable brochure", value: "140 × 60 px, 5–20 KB JPG (set Target KB to 15)" },
+      ],
+    },
+    notes: "UP Police portals capture candidate photograph live via webcam; only signature file is uploaded.",
+  },
 };
 
 export function getPresetById(id: string): ExamPreset | undefined {
