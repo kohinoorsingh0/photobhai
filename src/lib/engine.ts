@@ -394,8 +394,14 @@ export async function compressCanvasToTargetKb(
 
   // Optional downscale fallback when caller prioritizes KB limit over exact pixel dimensions
   if (options.allowDownscaleOnOverflow && result.blob.size > maxBytes) {
-    for (let step = 0; step < 5 && result.blob.size > maxBytes; step++) {
-      workingCanvas = downscaleCanvas(workingCanvas, 0.85);
+    for (
+      let step = 0;
+      step < 14 &&
+      result.blob.size > maxBytes &&
+      Math.min(workingCanvas.width, workingCanvas.height) > 64;
+      step++
+    ) {
+      workingCanvas = downscaleCanvas(workingCanvas, 0.78);
       result = await runSearch(workingCanvas);
     }
   }

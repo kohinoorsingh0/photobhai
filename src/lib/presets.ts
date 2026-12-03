@@ -216,6 +216,26 @@ export const EXAM_PRESETS: Record<string, ExamPreset> = {
       ],
     },
   },
+  "compress-20kb": {
+    id: "compress-20kb",
+    slug: "/compress-image-to-20kb",
+    label: "Compress Image to 20 KB",
+    examName: "General Exam & Job Portals (20 / 50 / 100 / 200 KB)",
+    examBody: "Exam Portals",
+    category: "utility",
+    kind: "compress",
+    widthPx: 0,
+    heightPx: 0,
+    aspectRatio: 1,
+    lockAspectRatio: false,
+    minKb: 1,
+    maxKb: 20,
+    targetKb: 20,
+    format: "image/jpeg",
+    background: "white",
+    lastChecked: "2026-12-03",
+    sourceUrl: "https://ssc.gov.in",
+  },
 };
 
 export function getPresetById(id: string): ExamPreset | undefined {
