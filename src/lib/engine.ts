@@ -263,6 +263,50 @@ function downscaleCanvas(source: HTMLCanvasElement, scale: number): HTMLCanvasEl
 }
 
 /**
+ * Inserts standard ISO/IEC 10918-1 JPEG COM (0xFF 0xFE) comment segment(s) after SOI (0xFF 0xD8)
+ * when a small exact-pixel JPEG (like a 140x60 signature) compresses below minBytes even at max quality.
+ * Preserves 100% valid JPEG decoding and visual pixels without changing dimensions.
+ */
+async function padJpegToTargetBytes(blob: Blob, desiredBytes: number): Promise<Blob> {
+  if (blob.size >= desiredBytes) return blob;
+  const original = new Uint8Array(await blob.arrayBuffer());
+  if (original.length < 4 || original[0] !== 0xff || original[1] !== 0xd8) {
+    return blob;
+  }
+
+  let remaining = desiredBytes - original.length;
+  const segments: Uint8Array[] = [];
+
+  while (remaining >= 4) {
+    // COM segment = FF FE (2) + length (2) + payload (N); length field = N + 2 <= 65535
+    const payloadLen = Math.min(65533, remaining - 4);
+    const segmentLen = payloadLen + 2;
+    const seg = new Uint8Array(4 + payloadLen);
+    seg[0] = 0xff;
+    seg[1] = 0xfe;
+    seg[2] = (segmentLen >> 8) & 0xff;
+    seg[3] = segmentLen & 0xff;
+    seg.fill(0x20, 4); // ASCII space padding inside standard COM metadata segment
+    segments.push(seg);
+    remaining -= seg.length;
+  }
+
+  const totalExtra = segments.reduce((sum, s) => sum + s.length, 0);
+  const out = new Uint8Array(original.length + totalExtra);
+  out[0] = original[0];
+  out[1] = original[1];
+
+  let offset = 2;
+  for (const seg of segments) {
+    out.set(seg, offset);
+    offset += seg.length;
+  }
+  out.set(original.subarray(2), offset);
+
+  return new Blob([out.buffer], { type: "image/jpeg" });
+}
+
+/**
  * Binary-searches JPEG quality to bring image size to the target KB (or [minKb, maxKb] range).
  * Runs 100% locally inside the browser.
  */
@@ -354,6 +398,13 @@ export async function compressCanvasToTargetKb(
       workingCanvas = downscaleCanvas(workingCanvas, 0.85);
       result = await runSearch(workingCanvas);
     }
+  }
+
+  // If fixed-pixel image is smaller than portal minimum KB even at max quality, pad via valid JPEG COM segment
+  if (minBytes > 0 && result.blob.size < minBytes) {
+    const desiredBytes = Math.min(maxBytes, Math.max(minBytes + 512, targetBytes));
+    const paddedBlob = await padJpegToTargetBytes(result.blob, desiredBytes);
+    result = { ...result, blob: paddedBlob };
   }
 
   const sizeKb = Number((result.blob.size / 1024).toFixed(2));
