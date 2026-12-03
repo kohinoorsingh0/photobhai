@@ -25,6 +25,7 @@ interface ExamResizerToolProps {
   showFaceGuide?: boolean;
   enablePrintSheet4x6?: boolean;
   showNameDateControls?: boolean;
+  showWhiteBgControls?: boolean;
   onResultChange?: (status: {
     presetId: string;
     ready: boolean;
@@ -53,6 +54,7 @@ export default function ExamResizerTool({
   showFaceGuide = false,
   enablePrintSheet4x6 = false,
   showNameDateControls = false,
+  showWhiteBgControls = false,
   onResultChange,
 }: ExamResizerToolProps) {
   const [sourceImage, setSourceImage] = useState<HTMLImageElement | null>(null);
@@ -73,6 +75,9 @@ export default function ExamResizerTool({
   const [targetKb, setTargetKb] = useState<number>(preset.targetKb);
   const [brightness, setBrightness] = useState<number>(100);
   const [contrast, setContrast] = useState<number>(100);
+  const [whitenThreshold, setWhitenThreshold] = useState<number>(
+    showWhiteBgControls ? 225 : 0
+  );
 
   // Optional Name & Date stamp states (used on HSSC CET & Name-Date tool)
   const [stampEnabled, setStampEnabled] = useState<boolean>(showNameDateControls);
@@ -138,10 +143,11 @@ export default function ExamResizerTool({
       setOffset({ x: 0, y: 0 });
       setBrightness(100);
       setContrast(100);
+      setWhitenThreshold(showWhiteBgControls ? 225 : 0);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not open image.");
     }
-  }, []);
+  }, [showWhiteBgControls]);
 
   const processImage = useCallback(async () => {
     if (!sourceImage) return;
@@ -167,6 +173,7 @@ export default function ExamResizerTool({
         fillBackground: "#FFFFFF",
         brightness,
         contrast,
+        whitenThreshold: showWhiteBgControls && whitenThreshold > 0 ? whitenThreshold : undefined,
         nameDateStamp:
           showNameDateControls && stampEnabled
             ? {
@@ -221,6 +228,8 @@ export default function ExamResizerTool({
     zoom,
     brightness,
     contrast,
+    whitenThreshold,
+    showWhiteBgControls,
     targetKb,
     preset,
     activeWidth,
@@ -248,6 +257,7 @@ export default function ExamResizerTool({
     setOffset({ x: 0, y: 0 });
     setBrightness(100);
     setContrast(100);
+    setWhitenThreshold(showWhiteBgControls ? 225 : 0);
     setTargetKb(preset.targetKb);
   };
 
@@ -640,6 +650,51 @@ export default function ExamResizerTool({
                         </button>
                       );
                     })}
+                  </div>
+                </div>
+              )}
+
+              {showWhiteBgControls && (
+                <div className="border-t border-[#0F1530]/10 pt-3 grid gap-3 sm:grid-cols-2">
+                  <div>
+                    <div className="flex justify-between text-xs font-semibold text-[#0F1530]">
+                      <label htmlFor={`brightness-range-${preset.id}`}>
+                        Brightness
+                      </label>
+                      <span>{brightness}%</span>
+                    </div>
+                    <input
+                      id={`brightness-range-${preset.id}`}
+                      data-testid="brightness-range"
+                      type="range"
+                      min="75"
+                      max="145"
+                      step="5"
+                      value={brightness}
+                      onChange={(e) => setBrightness(Number(e.target.value))}
+                      className="mt-1 h-6 w-full accent-[#0F1530]"
+                    />
+                  </div>
+                  <div>
+                    <div className="flex justify-between text-xs font-semibold text-[#0F1530]">
+                      <label htmlFor={`whiten-range-${preset.id}`}>
+                        White Wall Clean
+                      </label>
+                      <span>
+                        {whitenThreshold === 0 ? "Off" : `${whitenThreshold}`}
+                      </span>
+                    </div>
+                    <input
+                      id={`whiten-range-${preset.id}`}
+                      data-testid="whiten-range"
+                      type="range"
+                      min="0"
+                      max="245"
+                      step="5"
+                      value={whitenThreshold}
+                      onChange={(e) => setWhitenThreshold(Number(e.target.value))}
+                      className="mt-1 h-6 w-full accent-[#0F1530]"
+                    />
                   </div>
                 </div>
               )}

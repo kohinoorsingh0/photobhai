@@ -525,6 +525,28 @@ export const EXAM_PRESETS: Record<string, ExamPreset> = {
     lastChecked: "2026-12-03",
     sourceUrl: "https://neet.nta.nic.in",
   },
+  "white-background-photo": {
+    id: "white-background-photo",
+    slug: "/white-background-photo-maker",
+    label: "White Background Photo",
+    examName: "Passport & Exam Forms (35×45 mm White Background)",
+    examBody: "Passport & Exam Portals",
+    category: "utility",
+    kind: "background",
+    widthPx: 413,
+    heightPx: 531,
+    aspectRatio: 35 / 45,
+    lockAspectRatio: true,
+    minKb: 15,
+    maxKb: 200,
+    targetKb: 60,
+    format: "image/jpeg",
+    background: "white",
+    dpi: 300,
+    lastChecked: "2026-12-03",
+    sourceUrl: "https://www.passportindia.gov.in",
+    notes: "Fills background white (#FFFFFF), cleans off-white shadows, and adjusts brightness/contrast locally in browser.",
+  },
 };
 
 export function getPresetById(id: string): ExamPreset | undefined {
