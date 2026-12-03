@@ -10,10 +10,24 @@ import {
 } from "@/lib/engine";
 import type { ExamPreset } from "@/lib/presets";
 
+export interface PixelOption {
+  label: string;
+  widthPx: number;
+  heightPx: number;
+}
+
 interface ExamResizerToolProps {
   preset: ExamPreset;
   uploadTitle?: string;
   downloadFilename?: string;
+  pixelOptions?: PixelOption[];
+  onResultChange?: (status: {
+    presetId: string;
+    ready: boolean;
+    sizeKb: number | null;
+    widthPx: number;
+    heightPx: number;
+  }) => void;
 }
 
 interface TouchPinchState {
@@ -31,6 +45,8 @@ export default function ExamResizerTool({
   preset,
   uploadTitle,
   downloadFilename,
+  pixelOptions,
+  onResultChange,
 }: ExamResizerToolProps) {
   const [sourceImage, setSourceImage] = useState<HTMLImageElement | null>(null);
   const [sourceDisplayUrl, setSourceDisplayUrl] = useState<string | null>(null);
@@ -38,6 +54,11 @@ export default function ExamResizerTool({
   const [isDraggingFile, setIsDraggingFile] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [isProcessing, setIsProcessing] = useState(false);
+
+  // Active pixel dimensions (defaults to preset, optionally switchable via pixelOptions)
+  const [activeWidth, setActiveWidth] = useState<number>(preset.widthPx);
+  const [activeHeight, setActiveHeight] = useState<number>(preset.heightPx);
+  const activeAspectRatio = activeWidth / activeHeight;
 
   // Cropper & adjustment states
   const [zoom, setZoom] = useState<number>(1);
@@ -111,7 +132,7 @@ export default function ExamResizerTool({
     if (!sourceImage) return;
     const viewport = viewportRef.current;
     const vpWidth = viewport?.clientWidth || 280;
-    const vpHeight = viewport?.clientHeight || Math.round(280 / preset.aspectRatio);
+    const vpHeight = viewport?.clientHeight || Math.round(280 / activeAspectRatio);
 
     setIsProcessing(true);
     try {
@@ -119,8 +140,8 @@ export default function ExamResizerTool({
         source: sourceImage,
         sourceWidth: sourceImage.naturalWidth,
         sourceHeight: sourceImage.naturalHeight,
-        targetWidth: preset.widthPx,
-        targetHeight: preset.heightPx,
+        targetWidth: activeWidth,
+        targetHeight: activeHeight,
         transform: {
           offsetX: offset.x,
           offsetY: offset.y,
@@ -150,7 +171,15 @@ export default function ExamResizerTool({
         compressed.sizeBytes <= preset.maxKb * 1024;
 
       const nextUrl = URL.createObjectURL(compressed.blob);
-      setResult({ ...compressed, withinRange: withinPresetRange });
+      const nextResult = { ...compressed, withinRange: withinPresetRange };
+      setResult(nextResult);
+      onResultChange?.({
+        presetId: preset.id,
+        ready: withinPresetRange,
+        sizeKb: compressed.sizeKb,
+        widthPx: compressed.width,
+        heightPx: compressed.height,
+      });
       setPreviewUrl((prev) => {
         if (prev) URL.revokeObjectURL(prev);
         return nextUrl;
@@ -160,7 +189,20 @@ export default function ExamResizerTool({
     } finally {
       setIsProcessing(false);
     }
-  }, [sourceImage, offset.x, offset.y, zoom, brightness, contrast, targetKb, preset]);
+  }, [
+    sourceImage,
+    offset.x,
+    offset.y,
+    zoom,
+    brightness,
+    contrast,
+    targetKb,
+    preset,
+    activeWidth,
+    activeHeight,
+    activeAspectRatio,
+    onResultChange,
+  ]);
 
   useEffect(() => {
     if (!sourceImage) return;
@@ -181,7 +223,7 @@ export default function ExamResizerTool({
   const handleDownload = () => {
     if (!result) return;
     const outName =
-      downloadFilename ?? `${preset.id}-${preset.widthPx}x${preset.heightPx}.jpg`;
+      downloadFilename ?? `${preset.id}-${activeWidth}x${activeHeight}.jpg`;
     triggerBlobDownload(result.blob, outName);
   };
 
@@ -246,7 +288,7 @@ export default function ExamResizerTool({
   };
 
   const vpWidth = viewportRef.current?.clientWidth || 300;
-  const vpHeight = viewportRef.current?.clientHeight || Math.round(300 / preset.aspectRatio);
+  const vpHeight = viewportRef.current?.clientHeight || Math.round(300 / activeAspectRatio);
 
   const sliderMinKb = Math.max(5, preset.minKb - 15);
   const sliderMaxKb = preset.maxKb + 20;
@@ -256,8 +298,9 @@ export default function ExamResizerTool({
     targetKb > preset.maxKb || (result !== null && result.sizeBytes > preset.maxKb * 1024);
   const dimensionsLabel =
     preset.minWidthPx && preset.minHeightPx
-      ? `min ${preset.minWidthPx} × ${preset.minHeightPx} px (output ${preset.widthPx} × ${preset.heightPx} px)`
-      : `${preset.widthPx} × ${preset.heightPx} px`;
+      ? `min ${preset.minWidthPx} × ${preset.minHeightPx} px (output ${activeWidth} × ${activeHeight} px)`
+      : `${activeWidth} × ${activeHeight} px`;
+  const inputId = `photobhai-file-input-${preset.id}`;
 
   // Compute CSS preview positioning inside the interactive crop viewport
   let imgDisplayStyle: React.CSSProperties = {};
@@ -309,7 +352,7 @@ export default function ExamResizerTool({
         type="file"
         accept="image/jpeg,image/png,image/webp,image/*"
         className="sr-only"
-        id="photobhai-file-input"
+        id={inputId}
         onChange={(e) => {
           const file = e.target.files?.[0];
           if (file) void handleFile(file);
@@ -352,13 +395,13 @@ export default function ExamResizerTool({
             Drag and drop here, or tap the button below (JPG, PNG, WebP)
           </p>
           <label
-            htmlFor="photobhai-file-input"
+            htmlFor={inputId}
             className="mt-5 inline-flex min-h-[48px] cursor-pointer items-center justify-center rounded-xl bg-[#C8F542] px-6 py-3 text-base font-bold text-[#0F1530] shadow-sm hover:brightness-95"
           >
             Choose File
           </label>
           <p className="mt-3 text-xs text-[#1F2937]/75">
-            Output locked to {preset.widthPx} × {preset.heightPx} px · {preset.minKb}–{preset.maxKb} KB JPG · White background
+            Output locked to {activeWidth} × {activeHeight} px · {preset.minKb}–{preset.maxKb} KB JPG · White background
           </p>
         </div>
       ) : (
@@ -382,13 +425,13 @@ export default function ExamResizerTool({
                 onTouchStart={onTouchStart}
                 onTouchMove={onTouchMove}
                 onTouchEnd={onTouchEnd}
-                style={{ aspectRatio: `${preset.widthPx} / ${preset.heightPx}` }}
+                style={{ aspectRatio: `${activeWidth} / ${activeHeight}` }}
                 className="relative w-full max-w-[420px] cursor-grab active:cursor-grabbing overflow-hidden rounded-lg border-2 border-[#0F1530] bg-white select-none touch-none"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={sourceDisplayUrl ?? ""}
-                  alt="Signature crop preview"
+                  alt={`${preset.label} crop preview`}
                   draggable={false}
                   style={imgDisplayStyle}
                   className="pointer-events-none absolute max-w-none select-none"
@@ -493,6 +536,37 @@ export default function ExamResizerTool({
                 </div>
               </div>
 
+              {pixelOptions && pixelOptions.length > 0 && (
+                <div className="border-t border-[#0F1530]/10 pt-3">
+                  <p className="text-xs font-semibold text-[#0F1530]">
+                    Pixel Option (verify in your official notification):
+                  </p>
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    {pixelOptions.map((opt) => {
+                      const selected =
+                        opt.widthPx === activeWidth && opt.heightPx === activeHeight;
+                      return (
+                        <button
+                          key={`${opt.widthPx}x${opt.heightPx}`}
+                          type="button"
+                          onClick={() => {
+                            setActiveWidth(opt.widthPx);
+                            setActiveHeight(opt.heightPx);
+                          }}
+                          className={`min-h-[44px] rounded-lg border px-3 py-1.5 text-xs font-bold ${
+                            selected
+                              ? "border-[#0F1530] bg-[#C8F542] text-[#0F1530]"
+                              : "border-[#0F1530]/20 bg-white text-[#0F1530] hover:bg-[#FFF8EC]"
+                          }`}
+                        >
+                          {opt.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
               <div className="flex flex-wrap gap-2">
                 <button
                   type="button"
@@ -589,7 +663,7 @@ export default function ExamResizerTool({
                 <div className="rounded-lg bg-white p-2.5 border border-[#0F1530]/10">
                   <dt className="text-[11px] font-medium text-[#1F2937]/70">Dimensions</dt>
                   <dd className="mt-0.5 text-sm font-extrabold text-[#0F1530]" data-testid="output-dimensions">
-                    {result ? `${result.width}×${result.height}` : `${preset.widthPx}×${preset.heightPx}`}
+                    {result ? `${result.width}×${result.height}` : `${activeWidth}×${activeHeight}`}
                   </dd>
                 </div>
                 <div className="rounded-lg bg-white p-2.5 border border-[#0F1530]/10">
@@ -611,7 +685,7 @@ export default function ExamResizerTool({
                 {isProcessing ? "Compressing…" : `Download ${preset.label} JPG`}
               </button>
               <p className="text-center text-xs text-[#1F2937]/80">
-                Target range: {preset.minKb}–{preset.maxKb} KB · {preset.widthPx} × {preset.heightPx} px
+                Target range: {preset.minKb}–{preset.maxKb} KB · {activeWidth} × {activeHeight} px
               </p>
             </div>
           </div>
