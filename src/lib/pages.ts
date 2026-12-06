@@ -304,4 +304,14 @@ export const SITE_PAGES: SitePageEntry[] = [
     changeFrequency: "weekly",
     badge: "Signature-first",
   },
+  {
+    slug: "/rpf-constable-si-signature-resizer",
+    label: "RPF Constable & SI Signature Resizer",
+    description: "30–49 KB, min 140×60 px JPG signature for RPF Constable & Sub-Inspector.",
+    group: "railway",
+    phase: 2,
+    priority: 0.85,
+    changeFrequency: "weekly",
+    badge: "Signature-first",
+  },
 ];

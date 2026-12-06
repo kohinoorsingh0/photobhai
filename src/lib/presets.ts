@@ -971,6 +971,39 @@ export const EXAM_PRESETS: Record<string, ExamPreset> = {
     },
     notes: "RRB Technician captures candidate photograph live via webcam/mobile camera inside rrbapply.gov.in; only signature JPG (black ink, running handwriting) is uploaded.",
   },
+  "rpf-constable-si-signature": {
+    id: "rpf-constable-si-signature",
+    slug: "/rpf-constable-si-signature-resizer",
+    label: "RPF Constable & SI Signature",
+    examName: "RPF Constable & Sub-Inspector (SI — CEN)",
+    examBody: "RRB / RPF",
+    category: "railway",
+    kind: "signature",
+    widthPx: 280,
+    heightPx: 120,
+    minWidthPx: 140,
+    minHeightPx: 60,
+    aspectRatio: 140 / 60,
+    lockAspectRatio: true,
+    minKb: 30,
+    maxKb: 49,
+    targetKb: 40,
+    format: "image/jpeg",
+    background: "white",
+    lastChecked: "2026-12-06",
+    sourceUrl: "https://www.rrbapply.gov.in",
+    conflict: {
+      field: "RPF Constable vs SI KB limit across CEN notices",
+      summary:
+        "Both RPF Sub-Inspector (CEN 01/2024 & later) and RPF Constable (CEN 02/2024 & later) run on rrbapply.gov.in with 30–49 KB JPG (min 140×60 px), while some notice bulletins cite 30–70 KB. Keeping inside 30–49 KB satisfies all RPF checks.",
+      variants: [
+        { label: "Standard rrbapply.gov.in limit (Default)", value: "30–49 KB JPG, 280×120 px (min 140×60 px)" },
+        { label: "50×20 mm box option", value: "350×140 px, 30–49 KB JPG" },
+        { label: "Notice bulletin upper cap", value: "30–70 KB JPG (30–49 KB clears both)" },
+      ],
+    },
+    notes: "RPF Constable & SI forms capture candidate photograph live via webcam/QR inside rrbapply.gov.in; only handwritten signature JPG is uploaded.",
+  },
 };
 
 export function getPresetById(id: string): ExamPreset | undefined {
