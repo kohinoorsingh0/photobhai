@@ -284,4 +284,14 @@ export const SITE_PAGES: SitePageEntry[] = [
     priority: 0.85,
     changeFrequency: "weekly",
   },
+  {
+    slug: "/rrb-je-signature-resizer",
+    label: "RRB JE Signature Resizer",
+    description: "30–49 KB, min 140×60 px JPG signature for RRB Junior Engineer (CEN).",
+    group: "railway",
+    phase: 2,
+    priority: 0.85,
+    changeFrequency: "weekly",
+    badge: "Signature-first",
+  },
 ];

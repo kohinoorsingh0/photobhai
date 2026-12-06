@@ -905,6 +905,39 @@ export const EXAM_PRESETS: Record<string, ExamPreset> = {
     },
     notes: "Sign 3 times vertically with spacing in black ink on plain white paper when required by your active UPSC IES/ESE CAF instruction.",
   },
+  "rrb-je-signature": {
+    id: "rrb-je-signature",
+    slug: "/rrb-je-signature-resizer",
+    label: "RRB JE Signature",
+    examName: "RRB JE (Junior Engineer — CEN)",
+    examBody: "RRB",
+    category: "railway",
+    kind: "signature",
+    widthPx: 280,
+    heightPx: 120,
+    minWidthPx: 140,
+    minHeightPx: 60,
+    aspectRatio: 140 / 60,
+    lockAspectRatio: true,
+    minKb: 30,
+    maxKb: 49,
+    targetKb: 40,
+    format: "image/jpeg",
+    background: "white",
+    lastChecked: "2026-12-06",
+    sourceUrl: "https://www.rrbapply.gov.in",
+    conflict: {
+      field: "RRB JE signature KB & box size across CEN notices",
+      summary:
+        "Recent RRB Junior Engineer CEN guidelines on rrbapply.gov.in enforce 30–49 KB JPG with min 140×60 px (approx. 50×20 mm or 35×20 mm box), while older notices cited up to 70 KB. Keeping your JPG inside 30–49 KB passes all checks.",
+      variants: [
+        { label: "Current RRB JE CEN limit (Default)", value: "30–49 KB JPG, 280×120 px (min 140×60 px)" },
+        { label: "50×20 mm box option", value: "350×140 px, 30–49 KB JPG" },
+        { label: "Older CEN notice cap", value: "30–70 KB JPG (30–49 KB clears both)" },
+      ],
+    },
+    notes: "RRB JE captures candidate photograph live via webcam/mobile camera inside rrbapply.gov.in; only signature JPG (black ink, running handwriting) is uploaded.",
+  },
 };
 
 export function getPresetById(id: string): ExamPreset | undefined {
