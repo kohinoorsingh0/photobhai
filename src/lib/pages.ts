@@ -247,4 +247,14 @@ export const SITE_PAGES: SitePageEntry[] = [
     changeFrequency: "weekly",
     badge: "Signature-first",
   },
+  {
+    slug: "/ssc-selection-post-signature-resizer",
+    label: "SSC Selection Post Signature Resizer",
+    description: "10–20 KB JPG signature for SSC Selection Post Phase exams.",
+    group: "ssc",
+    phase: 2,
+    priority: 0.85,
+    changeFrequency: "weekly",
+    badge: "Signature-first",
+  },
 ];
