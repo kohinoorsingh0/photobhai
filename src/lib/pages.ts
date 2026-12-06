@@ -314,4 +314,13 @@ export const SITE_PAGES: SitePageEntry[] = [
     changeFrequency: "weekly",
     badge: "Signature-first",
   },
+  {
+    slug: "/ibps-rrb-signature-resizer",
+    label: "IBPS RRB Signature Resizer",
+    description: "IBPS RRB Clerk & PO signature (10–20 KB), thumb (20–50 KB) & declaration (50–100 KB).",
+    group: "banking",
+    phase: 2,
+    priority: 0.85,
+    changeFrequency: "weekly",
+  },
 ];
