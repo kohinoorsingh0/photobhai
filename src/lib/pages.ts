@@ -266,4 +266,13 @@ export const SITE_PAGES: SitePageEntry[] = [
     priority: 0.85,
     changeFrequency: "weekly",
   },
+  {
+    slug: "/upsc-ifs-photo-signature-resizer",
+    label: "UPSC IFS Photo & Signature Resizer",
+    description: "Indian Forest Service photo (20–200 KB) & signature (20–100 KB, 350–500 px) JPG.",
+    group: "ssc",
+    phase: 2,
+    priority: 0.85,
+    changeFrequency: "weekly",
+  },
 ];
