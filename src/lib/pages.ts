@@ -237,4 +237,14 @@ export const SITE_PAGES: SitePageEntry[] = [
     changeFrequency: "weekly",
     badge: "Signature-first",
   },
+  {
+    slug: "/ssc-stenographer-signature-resizer",
+    label: "SSC Stenographer Signature Resizer",
+    description: "10–20 KB JPG signature for SSC Stenographer Grade C & Grade D.",
+    group: "ssc",
+    phase: 2,
+    priority: 0.85,
+    changeFrequency: "weekly",
+    badge: "Signature-first",
+  },
 ];
