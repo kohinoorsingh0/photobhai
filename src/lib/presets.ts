@@ -589,6 +589,37 @@ export const EXAM_PRESETS: Record<string, ExamPreset> = {
     sourceUrl: "https://doe.gov.in",
     notes: "Estimate only. Fitment factor is not decided yet; report due around May 2027.",
   },
+  "ssc-cpo-signature": {
+    id: "ssc-cpo-signature",
+    slug: "/ssc-cpo-signature-resizer",
+    label: "SSC CPO Signature",
+    examName: "SSC CPO (SI in Delhi Police & CAPF)",
+    examBody: "SSC",
+    category: "ssc",
+    kind: "signature",
+    widthPx: 480,
+    heightPx: 160,
+    aspectRatio: 3,
+    lockAspectRatio: true,
+    minKb: 10,
+    maxKb: 20,
+    targetKb: 15,
+    format: "image/jpeg",
+    background: "white",
+    lastChecked: "2026-12-06",
+    sourceUrl: "https://ssc.gov.in",
+    conflict: {
+      field: "Signature box dimensions across SSC notices",
+      summary:
+        "SSC CPO notices on ssc.gov.in specify 10–20 KB JPG with 6.0 × 2.0 cm dimensions (approx. 480×160 px or 709×236 px @ 300 DPI), while general SSC guides also cite 4.0 × 2.0 cm (140×60 px).",
+      variants: [
+        { label: "6.0 × 2.0 cm digital preset (Default)", value: "480 × 160 px, 10–20 KB JPG" },
+        { label: "6.0 × 2.0 cm @ 300 DPI", value: "709 × 236 px, 10–20 KB JPG" },
+        { label: "4.0 × 2.0 cm classic SSC preset", value: "140 × 60 px, 10–20 KB JPG" },
+      ],
+    },
+    notes: "SSC CPO captures your photograph live via webcam/mobile camera inside ssc.gov.in; only the signature file is uploaded.",
+  },
 };
 
 export function getPresetById(id: string): ExamPreset | undefined {

@@ -216,4 +216,15 @@ export const SITE_PAGES: SitePageEntry[] = [
     priority: 0.4,
     changeFrequency: "monthly",
   },
+  // Phase 2 — All-exams expansion
+  {
+    slug: "/ssc-cpo-signature-resizer",
+    label: "SSC CPO Signature Resizer",
+    description: "10–20 KB JPG signature for SSC CPO (SI in Delhi Police & CAPF).",
+    group: "ssc",
+    phase: 2,
+    priority: 0.85,
+    changeFrequency: "weekly",
+    badge: "Signature-first",
+  },
 ];
