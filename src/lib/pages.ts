@@ -332,4 +332,13 @@ export const SITE_PAGES: SitePageEntry[] = [
     priority: 0.85,
     changeFrequency: "weekly",
   },
+  {
+    slug: "/lic-aao-ado-photo-signature-resizer",
+    label: "LIC AAO & ADO Photo & Signature Resizer",
+    description: "LIC AAO & ADO photo (200×230 px, 20–50 KB) & signature (140×60 px, 10–20 KB) JPG.",
+    group: "banking",
+    phase: 2,
+    priority: 0.85,
+    changeFrequency: "weekly",
+  },
 ];
