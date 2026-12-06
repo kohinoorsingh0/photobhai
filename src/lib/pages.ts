@@ -257,4 +257,13 @@ export const SITE_PAGES: SitePageEntry[] = [
     changeFrequency: "weekly",
     badge: "Signature-first",
   },
+  {
+    slug: "/upsc-capf-photo-signature-resizer",
+    label: "UPSC CAPF Photo & Signature Resizer",
+    description: "CAPF AC photo (20–200 KB) & signature (20–100 KB, 350–500 px) JPG.",
+    group: "defence",
+    phase: 2,
+    priority: 0.85,
+    changeFrequency: "weekly",
+  },
 ];
