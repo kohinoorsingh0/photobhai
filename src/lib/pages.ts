@@ -323,4 +323,13 @@ export const SITE_PAGES: SitePageEntry[] = [
     priority: 0.85,
     changeFrequency: "weekly",
   },
+  {
+    slug: "/rbi-assistant-photo-signature-resizer",
+    label: "RBI Assistant Photo & Signature Resizer",
+    description: "RBI Assistant photo (200×230 px, 20–50 KB) & signature (140×60 px, 10–20 KB) JPG.",
+    group: "banking",
+    phase: 2,
+    priority: 0.85,
+    changeFrequency: "weekly",
+  },
 ];
