@@ -620,6 +620,37 @@ export const EXAM_PRESETS: Record<string, ExamPreset> = {
     },
     notes: "SSC CPO captures your photograph live via webcam/mobile camera inside ssc.gov.in; only the signature file is uploaded.",
   },
+  "ssc-je-signature": {
+    id: "ssc-je-signature",
+    slug: "/ssc-je-signature-resizer",
+    label: "SSC JE Signature",
+    examName: "SSC JE (Junior Engineer — Civil, Mechanical, Electrical)",
+    examBody: "SSC",
+    category: "ssc",
+    kind: "signature",
+    widthPx: 480,
+    heightPx: 160,
+    aspectRatio: 3,
+    lockAspectRatio: true,
+    minKb: 10,
+    maxKb: 20,
+    targetKb: 15,
+    format: "image/jpeg",
+    background: "white",
+    lastChecked: "2026-12-06",
+    sourceUrl: "https://ssc.gov.in",
+    conflict: {
+      field: "Signature box dimensions across SSC notices",
+      summary:
+        "SSC JE notifications on ssc.gov.in require 10–20 KB JPG with 6.0 × 2.0 cm dimensions (approx. 480×160 px or 709×236 px @ 300 DPI), while older SSC templates cite 4.0 × 2.0 cm (140×60 px).",
+      variants: [
+        { label: "6.0 × 2.0 cm digital preset (Default)", value: "480 × 160 px, 10–20 KB JPG" },
+        { label: "6.0 × 2.0 cm @ 300 DPI", value: "709 × 236 px, 10–20 KB JPG" },
+        { label: "4.0 × 2.0 cm classic SSC preset", value: "140 × 60 px, 10–20 KB JPG" },
+      ],
+    },
+    notes: "SSC JE captures your photograph live via webcam/mobile camera inside ssc.gov.in; only the signature file is uploaded.",
+  },
 };
 
 export function getPresetById(id: string): ExamPreset | undefined {

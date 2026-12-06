@@ -227,4 +227,14 @@ export const SITE_PAGES: SitePageEntry[] = [
     changeFrequency: "weekly",
     badge: "Signature-first",
   },
+  {
+    slug: "/ssc-je-signature-resizer",
+    label: "SSC JE Signature Resizer",
+    description: "10–20 KB JPG signature for SSC Junior Engineer (Civil/Mech/Elec).",
+    group: "ssc",
+    phase: 2,
+    priority: 0.85,
+    changeFrequency: "weekly",
+    badge: "Signature-first",
+  },
 ];
