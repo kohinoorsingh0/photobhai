@@ -938,6 +938,39 @@ export const EXAM_PRESETS: Record<string, ExamPreset> = {
     },
     notes: "RRB JE captures candidate photograph live via webcam/mobile camera inside rrbapply.gov.in; only signature JPG (black ink, running handwriting) is uploaded.",
   },
+  "rrb-technician-signature": {
+    id: "rrb-technician-signature",
+    slug: "/rrb-technician-signature-resizer",
+    label: "RRB Technician Signature",
+    examName: "RRB Technician (Grade I Signal & Grade III — CEN)",
+    examBody: "RRB",
+    category: "railway",
+    kind: "signature",
+    widthPx: 280,
+    heightPx: 120,
+    minWidthPx: 140,
+    minHeightPx: 60,
+    aspectRatio: 140 / 60,
+    lockAspectRatio: true,
+    minKb: 30,
+    maxKb: 49,
+    targetKb: 40,
+    format: "image/jpeg",
+    background: "white",
+    lastChecked: "2026-12-06",
+    sourceUrl: "https://www.rrbapply.gov.in",
+    conflict: {
+      field: "RRB Technician KB & physical box size across CEN notices",
+      summary:
+        "Active RRB Technician portal validators on rrbapply.gov.in strictly enforce 30–49 KB JPG with min 140×60 px (35×20 mm or 50×20 mm box @ min 100 DPI), though initial CEN notices broadly referenced up to 70 KB. Keeping your JPG inside 30–49 KB passes all checks.",
+      variants: [
+        { label: "Active rrbapply.gov.in limit (Default)", value: "30–49 KB JPG, 280×120 px (min 140×60 px)" },
+        { label: "50×20 mm box option", value: "350×140 px, 30–49 KB JPG" },
+        { label: "Broad CEN notice upper cap", value: "30–70 KB JPG (30–49 KB clears both)" },
+      ],
+    },
+    notes: "RRB Technician captures candidate photograph live via webcam/mobile camera inside rrbapply.gov.in; only signature JPG (black ink, running handwriting) is uploaded.",
+  },
 };
 
 export function getPresetById(id: string): ExamPreset | undefined {

@@ -294,4 +294,14 @@ export const SITE_PAGES: SitePageEntry[] = [
     changeFrequency: "weekly",
     badge: "Signature-first",
   },
+  {
+    slug: "/rrb-technician-signature-resizer",
+    label: "RRB Technician Signature Resizer",
+    description: "30–49 KB, min 140×60 px JPG signature for RRB Technician Grade I & III.",
+    group: "railway",
+    phase: 2,
+    priority: 0.85,
+    changeFrequency: "weekly",
+    badge: "Signature-first",
+  },
 ];
