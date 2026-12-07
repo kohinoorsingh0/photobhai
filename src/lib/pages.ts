@@ -368,4 +368,22 @@ export const SITE_PAGES: SitePageEntry[] = [
     priority: 0.85,
     changeFrequency: "weekly",
   },
+  {
+    slug: "/kvs-photo-signature-resizer",
+    label: "KVS Photo & Signature Resizer",
+    description: "KVS PRT, TGT & PGT photo (10–100 KB, 3.5×4.5 cm) & signature (4–30 KB) JPG.",
+    group: "teaching",
+    phase: 2,
+    priority: 0.85,
+    changeFrequency: "weekly",
+  },
+  {
+    slug: "/rbi-grade-b-photo-signature-resizer",
+    label: "RBI Grade B Photo & Signature Resizer",
+    description: "RBI Grade B photo (200×230 px, 20–50 KB) & signature (140×60 px, 10–20 KB) JPG.",
+    group: "banking",
+    phase: 2,
+    priority: 0.85,
+    changeFrequency: "weekly",
+  },
 ];
