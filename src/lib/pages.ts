@@ -386,4 +386,13 @@ export const SITE_PAGES: SitePageEntry[] = [
     priority: 0.85,
     changeFrequency: "weekly",
   },
+  {
+    slug: "/reet-photo-signature-resizer",
+    label: "REET Photo & Signature Resizer",
+    description: "RBSE REET Level 1 & 2 photo (3.5×4.5 cm, 20–100 KB) & signature (10–50 KB) JPG.",
+    group: "teaching",
+    phase: 2,
+    priority: 0.85,
+    changeFrequency: "weekly",
+  },
 ];
