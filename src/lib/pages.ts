@@ -477,4 +477,13 @@ export const SITE_PAGES: SitePageEntry[] = [
     priority: 0.85,
     changeFrequency: "weekly",
   },
+  {
+    slug: "/bpsc-photo-signature-resizer",
+    label: "BPSC Photo & Signature Resizer",
+    description: "BPSC CCE photo (250×250 px, 20–50 KB / live capture) & English + Hindi signatures (220×100 px).",
+    group: "state-psc",
+    phase: 2,
+    priority: 0.85,
+    changeFrequency: "weekly",
+  },
 ];
