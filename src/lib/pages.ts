@@ -450,4 +450,13 @@ export const SITE_PAGES: SitePageEntry[] = [
     changeFrequency: "weekly",
     badge: "Signature-first",
   },
+  {
+    slug: "/maharashtra-police-photo-signature-resizer",
+    label: "Maharashtra Police Photo & Signature Resizer",
+    description: "Maharashtra Police Bharti photo (160×200 px, 5–20 KB) & signature (256×64 px, 5–20 KB) JPG.",
+    group: "state-police",
+    phase: 2,
+    priority: 0.85,
+    changeFrequency: "weekly",
+  },
 ];
