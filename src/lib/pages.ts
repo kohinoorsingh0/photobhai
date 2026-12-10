@@ -413,4 +413,13 @@ export const SITE_PAGES: SitePageEntry[] = [
     priority: 0.85,
     changeFrequency: "weekly",
   },
+  {
+    slug: "/rajasthan-police-photo-signature-resizer",
+    label: "Rajasthan Police Photo & Signature Resizer",
+    description: "Rajasthan Police Constable SSO OTR photo (50–100 KB) & signature (20–50 KB) JPG.",
+    group: "state-police",
+    phase: 2,
+    priority: 0.85,
+    changeFrequency: "weekly",
+  },
 ];
