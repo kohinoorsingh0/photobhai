@@ -1314,7 +1314,7 @@ export const EXAM_PRESETS: Record<string, ExamPreset> = {
     targetKb: 50,
     format: "image/jpeg",
     background: "white",
-    lastChecked: "2026-12-07",
+    lastChecked: "2026-12-10",
     sourceUrl: "https://kvsangathan.nic.in",
     conflict: {
       field: "KVS Photo max KB limit (100 KB vs 200 KB)",
@@ -1344,7 +1344,7 @@ export const EXAM_PRESETS: Record<string, ExamPreset> = {
     targetKb: 15,
     format: "image/jpeg",
     background: "white",
-    lastChecked: "2026-12-07",
+    lastChecked: "2026-12-10",
     sourceUrl: "https://kvsangathan.nic.in",
     conflict: {
       field: "KVS Signature min/max KB range (4–30 KB vs 3–30 KB / 50 KB)",
