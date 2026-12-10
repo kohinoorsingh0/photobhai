@@ -422,4 +422,13 @@ export const SITE_PAGES: SitePageEntry[] = [
     priority: 0.85,
     changeFrequency: "weekly",
   },
+  {
+    slug: "/mp-police-photo-signature-resizer",
+    label: "MP Police Photo & Signature Resizer",
+    description: "MPESB MP Police Constable photo with Name & DOP stamp (20–200 KB) & signature (10–50 KB).",
+    group: "state-police",
+    phase: 2,
+    priority: 0.85,
+    changeFrequency: "weekly",
+  },
 ];
