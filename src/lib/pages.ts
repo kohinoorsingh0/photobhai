@@ -495,4 +495,13 @@ export const SITE_PAGES: SitePageEntry[] = [
     priority: 0.85,
     changeFrequency: "weekly",
   },
+  {
+    slug: "/mppsc-photo-signature-resizer",
+    label: "MPPSC Photo & Signature Resizer",
+    description: "MPPSC State Service photo (350×450 px, 20–100 KB) & signature (350×150 px, 10–100 KB) JPG.",
+    group: "state-psc",
+    phase: 2,
+    priority: 0.85,
+    changeFrequency: "weekly",
+  },
 ];
