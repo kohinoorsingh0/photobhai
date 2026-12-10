@@ -395,4 +395,13 @@ export const SITE_PAGES: SitePageEntry[] = [
     priority: 0.85,
     changeFrequency: "weekly",
   },
+  {
+    slug: "/dsssb-photo-signature-resizer",
+    label: "DSSSB Photo & Signature Resizer",
+    description: "DSSSB OARS postcard photo (480×672 px, 50–300 KB) & signature (140×110 px, max 40 KB).",
+    group: "teaching",
+    phase: 2,
+    priority: 0.85,
+    changeFrequency: "weekly",
+  },
 ];
