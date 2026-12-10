@@ -431,4 +431,13 @@ export const SITE_PAGES: SitePageEntry[] = [
     priority: 0.85,
     changeFrequency: "weekly",
   },
+  {
+    slug: "/haryana-police-photo-signature-resizer",
+    label: "Haryana Police Photo & Signature Resizer",
+    description: "HSSC Haryana Police photo with optional Name & Date stamp (20–50 KB) & signature (10–30 KB).",
+    group: "state-police",
+    phase: 2,
+    priority: 0.85,
+    changeFrequency: "weekly",
+  },
 ];
