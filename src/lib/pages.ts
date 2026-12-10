@@ -440,4 +440,14 @@ export const SITE_PAGES: SitePageEntry[] = [
     priority: 0.85,
     changeFrequency: "weekly",
   },
+  {
+    slug: "/delhi-police-photo-signature-resizer",
+    label: "Delhi Police Photo & Signature Resizer",
+    description: "Delhi Police Constable signature (10–20 KB JPG, 6×2 cm) — live photo capture on ssc.gov.in.",
+    group: "state-police",
+    phase: 2,
+    priority: 0.85,
+    changeFrequency: "weekly",
+    badge: "Signature-first",
+  },
 ];

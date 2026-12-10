@@ -1744,6 +1744,37 @@ export const EXAM_PRESETS: Record<string, ExamPreset> = {
     },
     notes: "Haryana Police signature requires black or dark blue ballpoint pen on plain white unruled paper (running hand, no CAPITAL letters).",
   },
+  "delhi-police-signature": {
+    id: "delhi-police-signature",
+    slug: "/delhi-police-photo-signature-resizer",
+    label: "Delhi Police Signature",
+    examName: "Delhi Police Constable (Executive, Driver, HCM & AWO/TPO)",
+    examBody: "Delhi Police / SSC",
+    category: "state-police",
+    kind: "signature",
+    widthPx: 480,
+    heightPx: 160,
+    aspectRatio: 3,
+    lockAspectRatio: true,
+    minKb: 10,
+    maxKb: 20,
+    targetKb: 15,
+    format: "image/jpeg",
+    background: "white",
+    lastChecked: "2026-12-10",
+    sourceUrl: "https://ssc.gov.in",
+    conflict: {
+      field: "Delhi Police Constable signature box size across SSC OTR notices",
+      summary:
+        "Delhi Police Constable notifications on ssc.gov.in require a 10–20 KB JPG signature with 6.0 × 2.0 cm dimensions (approx. 480×160 px or 709×236 px @ 300 DPI), while older circulars cite 4.0 × 2.0 cm (140×60 px). All three pixel options are built into the cropper.",
+      variants: [
+        { label: "6.0 × 2.0 cm digital preset (Default)", value: "480 × 160 px, 10–20 KB JPG" },
+        { label: "6.0 × 2.0 cm @ 300 DPI", value: "709 × 236 px, 10–20 KB JPG" },
+        { label: "4.0 × 2.0 cm classic SSC preset", value: "140 × 60 px, 10–20 KB JPG" },
+      ],
+    },
+    notes: "Delhi Police Constable forms on ssc.gov.in capture the candidate photograph live via webcam or MySSC mobile camera; only the signature JPG (10–20 KB) is uploaded.",
+  },
 };
 
 export function getPresetById(id: string): ExamPreset | undefined {
