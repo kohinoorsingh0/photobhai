@@ -468,4 +468,13 @@ export const SITE_PAGES: SitePageEntry[] = [
     priority: 0.85,
     changeFrequency: "weekly",
   },
+  {
+    slug: "/uppsc-photo-signature-resizer",
+    label: "UPPSC Photo & Signature Resizer",
+    description: "UPPSC PCS, RO/ARO & OTR photo (394×472 px, <50 KB) & signature (472×236 px, <30 KB) JPG.",
+    group: "state-psc",
+    phase: 2,
+    priority: 0.85,
+    changeFrequency: "weekly",
+  },
 ];
