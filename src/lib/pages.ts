@@ -404,4 +404,13 @@ export const SITE_PAGES: SitePageEntry[] = [
     priority: 0.85,
     changeFrequency: "weekly",
   },
+  {
+    slug: "/nvs-photo-signature-resizer",
+    label: "NVS Photo & Signature Resizer",
+    description: "NVS PGT, TGT & Non-Teaching photo (200×230 px, 10–50 KB) & signature (140×60 px, 10–20 KB).",
+    group: "teaching",
+    phase: 2,
+    priority: 0.85,
+    changeFrequency: "weekly",
+  },
 ];
