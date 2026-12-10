@@ -459,4 +459,13 @@ export const SITE_PAGES: SitePageEntry[] = [
     priority: 0.85,
     changeFrequency: "weekly",
   },
+  {
+    slug: "/punjab-police-photo-signature-resizer",
+    label: "Punjab Police Photo & Signature Resizer",
+    description: "Punjab Police Constable photo (200×240 px, 20–50 KB) & signature (140×80 px, 10–20 KB) JPG.",
+    group: "state-police",
+    phase: 2,
+    priority: 0.85,
+    changeFrequency: "weekly",
+  },
 ];
