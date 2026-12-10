@@ -486,4 +486,13 @@ export const SITE_PAGES: SitePageEntry[] = [
     priority: 0.85,
     changeFrequency: "weekly",
   },
+  {
+    slug: "/rpsc-photo-signature-resizer",
+    label: "RPSC Photo & Signature Resizer",
+    description: "RPSC RAS SSO OTR photo (240×320 px, 50–100 KB) & signature (280×80 px, 20–50 KB) JPG.",
+    group: "state-psc",
+    phase: 2,
+    priority: 0.85,
+    changeFrequency: "weekly",
+  },
 ];
