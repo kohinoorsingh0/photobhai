@@ -504,4 +504,13 @@ export const SITE_PAGES: SitePageEntry[] = [
     priority: 0.85,
     changeFrequency: "weekly",
   },
+  {
+    slug: "/hpsc-photo-signature-resizer",
+    label: "HPSC Photo & Signature Resizer",
+    description: "HPSC HCS photo (350×450 px, 20–50 KB) & signature (280×120 px, 10–20 KB) JPG.",
+    group: "state-psc",
+    phase: 2,
+    priority: 0.85,
+    changeFrequency: "weekly",
+  },
 ];
