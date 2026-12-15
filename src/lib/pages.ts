@@ -513,4 +513,13 @@ export const SITE_PAGES: SitePageEntry[] = [
     priority: 0.85,
     changeFrequency: "weekly",
   },
+  {
+    slug: "/rssb-cet-photo-signature-resizer",
+    label: "RSSB CET Photo & Signature Resizer",
+    description: "RSSB CET Rajasthan SSO OTR photo (240×320–480×640, 50–100 KB) & signature (280×80–560×160, 20–50 KB).",
+    group: "state-psc",
+    phase: 2,
+    priority: 0.85,
+    changeFrequency: "weekly",
+  },
 ];
