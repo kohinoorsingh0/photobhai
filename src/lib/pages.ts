@@ -576,4 +576,13 @@ export const SITE_PAGES: SitePageEntry[] = [
     priority: 0.85,
     changeFrequency: "weekly",
   },
+  {
+    slug: "/cuet-ug-photo-signature-resizer",
+    label: "CUET UG Photo & Signature Resizer",
+    description: "NTA CUET UG photo (10–200 KB, live capture) & signature (10–50 / 4–30 KB) JPG.",
+    group: "entrance",
+    phase: 2,
+    priority: 0.85,
+    changeFrequency: "weekly",
+  },
 ];
