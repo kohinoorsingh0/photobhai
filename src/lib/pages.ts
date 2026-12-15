@@ -522,4 +522,13 @@ export const SITE_PAGES: SitePageEntry[] = [
     priority: 0.85,
     changeFrequency: "weekly",
   },
+  {
+    slug: "/agniveer-army-photo-signature-resizer",
+    label: "Agniveer Army Photo & Signature Resizer",
+    description: "Indian Army Agniveer photo (5–20 / 50 KB, 3.5×4.5 cm) & signature (5–10 / 20 KB) JPG.",
+    group: "defence",
+    phase: 2,
+    priority: 0.85,
+    changeFrequency: "weekly",
+  },
 ];
