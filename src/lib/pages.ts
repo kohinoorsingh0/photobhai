@@ -567,4 +567,13 @@ export const SITE_PAGES: SitePageEntry[] = [
     priority: 0.85,
     changeFrequency: "weekly",
   },
+  {
+    slug: "/jee-main-photo-signature-resizer",
+    label: "JEE Main Photo & Signature Resizer",
+    description: "NTA JEE Main photo (10–200 KB, 80% face, live capture) & signature (10–100 / 10–50 KB) JPG.",
+    group: "entrance",
+    phase: 2,
+    priority: 0.85,
+    changeFrequency: "weekly",
+  },
 ];
