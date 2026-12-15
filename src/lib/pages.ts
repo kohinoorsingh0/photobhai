@@ -540,4 +540,13 @@ export const SITE_PAGES: SitePageEntry[] = [
     priority: 0.85,
     changeFrequency: "weekly",
   },
+  {
+    slug: "/agniveer-airforce-photo-signature-resizer",
+    label: "Agniveer Air Force Photo & Signature Resizer",
+    description: "IAF Agniveervayu photo (100–200 / 10–50 KB, slate rule) & signature (80–150 / 10–50 KB) JPG.",
+    group: "defence",
+    phase: 2,
+    priority: 0.85,
+    changeFrequency: "weekly",
+  },
 ];
