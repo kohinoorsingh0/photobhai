@@ -531,4 +531,13 @@ export const SITE_PAGES: SitePageEntry[] = [
     priority: 0.85,
     changeFrequency: "weekly",
   },
+  {
+    slug: "/agniveer-navy-photo-signature-resizer",
+    label: "Agniveer Navy Photo & Signature Resizer",
+    description: "Indian Navy Agniveer SSR/MR photo (10–50 / 100 KB, slate rule) & signature (10–20 KB) JPG.",
+    group: "defence",
+    phase: 2,
+    priority: 0.85,
+    changeFrequency: "weekly",
+  },
 ];
