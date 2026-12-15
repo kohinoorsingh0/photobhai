@@ -549,4 +549,13 @@ export const SITE_PAGES: SitePageEntry[] = [
     priority: 0.85,
     changeFrequency: "weekly",
   },
+  {
+    slug: "/afcat-photo-signature-resizer",
+    label: "AFCAT Photo & Signature Resizer",
+    description: "Indian Air Force AFCAT photo (100–200 KB) & signature (80–150 KB) + live photo JPG.",
+    group: "defence",
+    phase: 2,
+    priority: 0.85,
+    changeFrequency: "weekly",
+  },
 ];
