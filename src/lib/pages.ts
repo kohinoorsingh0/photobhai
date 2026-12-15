@@ -558,4 +558,13 @@ export const SITE_PAGES: SitePageEntry[] = [
     priority: 0.85,
     changeFrequency: "weekly",
   },
+  {
+    slug: "/navy-ssr-mr-photo-signature-resizer",
+    label: "Indian Navy SSR/MR Photo & Signature Resizer",
+    description: "Indian Navy SSR & MR photo (10–50 KB, 350×450 px, slate rule) & signature (10–20 KB) JPG.",
+    group: "defence",
+    phase: 2,
+    priority: 0.85,
+    changeFrequency: "weekly",
+  },
 ];
