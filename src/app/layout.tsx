@@ -44,6 +44,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <head>
+        <meta name="google-adsense-account" content="ca-pub-4335799249794940" />
+      </head>
       <body className="min-h-screen flex flex-col bg-[#FFF8EC] text-[#1F2937] antialiased">
         <Script
           async
