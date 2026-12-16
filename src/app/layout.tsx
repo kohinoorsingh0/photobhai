@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
+import Script from "next/script";
 import { SITE_PAGES } from "@/lib/pages";
 import {
   DEFAULT_DESCRIPTION,
@@ -44,6 +45,12 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className="min-h-screen flex flex-col bg-[#FFF8EC] text-[#1F2937] antialiased">
+        <Script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4335799249794940"
+          crossOrigin="anonymous"
+          strategy="afterInteractive"
+        />
         <header className="bg-[#0F1530] text-white border-b border-white/10">
           <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3.5">
             <Link
