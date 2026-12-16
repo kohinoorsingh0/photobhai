@@ -7,7 +7,7 @@ const GROUP_SECTIONS: ReadonlyArray<{
   group: Exclude<PageGroup, "home" | "legal">;
   heading: string;
 }> = [
-  { group: "ssc", heading: "SSC Tools" },
+  { group: "ssc", heading: "SSC & UPSC Tools" },
   { group: "railway", heading: "Railway Tools" },
   { group: "banking", heading: "Banking Tools" },
   { group: "state-police", heading: "Police Tools" },
