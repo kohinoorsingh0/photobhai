@@ -597,4 +597,15 @@ export const SITE_PAGES: SitePageEntry[] = [
     priority: 0.7,
     changeFrequency: "weekly",
   },
+  {
+    slug: "/blog/ssc-signature-rejected-reasons",
+    label: "Why SSC Signature Gets Rejected: 7 Reasons & Fixes",
+    description:
+      "SSC signature rejected or upload failed? The 7 real reasons — file size, dimensions, capital letters, blur — and how to fix each one.",
+    group: "blog",
+    phase: 2,
+    priority: 0.7,
+    changeFrequency: "weekly",
+    publishedAt: "2026-12-26",
+  },
 ];
