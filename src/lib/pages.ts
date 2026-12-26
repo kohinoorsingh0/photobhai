@@ -641,4 +641,15 @@ export const SITE_PAGES: SitePageEntry[] = [
     changeFrequency: "weekly",
     publishedAt: "2026-12-26",
   },
+  {
+    slug: "/blog/live-photo-capture-vs-upload",
+    label: "Live Photo Capture vs Upload: SSC, RRB & Police Rules",
+    description:
+      "SSC, RRB and UP Police now capture your photo live in the form. What that means, what you still upload, and how to prepare so capture does not fail.",
+    group: "blog",
+    phase: 2,
+    priority: 0.7,
+    changeFrequency: "weekly",
+    publishedAt: "2026-12-26",
+  },
 ];
