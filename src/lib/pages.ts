@@ -619,4 +619,15 @@ export const SITE_PAGES: SitePageEntry[] = [
     changeFrequency: "weekly",
     publishedAt: "2026-12-26",
   },
+  {
+    slug: "/blog/how-to-sign-for-online-forms",
+    label: "How to Sign on White Paper for Online Exam Forms",
+    description:
+      "Pen colour, paper, signature size and phone scanning tips — how to create a clean signature image that every exam portal accepts.",
+    group: "blog",
+    phase: 2,
+    priority: 0.7,
+    changeFrequency: "weekly",
+    publishedAt: "2026-12-26",
+  },
 ];
