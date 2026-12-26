@@ -674,4 +674,15 @@ export const SITE_PAGES: SitePageEntry[] = [
     changeFrequency: "weekly",
     publishedAt: "2026-12-26",
   },
+  {
+    slug: "/blog/passport-photo-at-home-phone",
+    label: "Passport Size Photo at Home: Take It Correctly With Your Phone",
+    description:
+      "No studio needed. Background, light, distance and framing to take a correct 35×45 mm passport size photo at home with any phone.",
+    group: "blog",
+    phase: 2,
+    priority: 0.7,
+    changeFrequency: "weekly",
+    publishedAt: "2026-12-26",
+  },
 ];
