@@ -608,4 +608,15 @@ export const SITE_PAGES: SitePageEntry[] = [
     changeFrequency: "weekly",
     publishedAt: "2026-12-26",
   },
+  {
+    slug: "/blog/exam-form-photo-mistakes",
+    label: "9 Exam Form Photo Mistakes That Reject Applications",
+    description:
+      "Wrong background, old photo, cap, sunglasses, blur — the 9 photo mistakes that get exam forms rejected, and how to take a correct photo at home.",
+    group: "blog",
+    phase: 2,
+    priority: 0.7,
+    changeFrequency: "weekly",
+    publishedAt: "2026-12-26",
+  },
 ];
