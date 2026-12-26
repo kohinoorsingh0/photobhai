@@ -663,4 +663,15 @@ export const SITE_PAGES: SitePageEntry[] = [
     changeFrequency: "weekly",
     publishedAt: "2026-12-26",
   },
+  {
+    slug: "/blog/thumb-impression-bank-exams",
+    label: "Thumb Impression for IBPS & SBI: Left Thumb Rules & Tips",
+    description:
+      "Bank exams ask for left thumb impression and handwritten declaration. Ink, paper, size limits and mistakes that cause IBPS/SBI upload rejection.",
+    group: "blog",
+    phase: 2,
+    priority: 0.7,
+    changeFrequency: "weekly",
+    publishedAt: "2026-12-26",
+  },
 ];
