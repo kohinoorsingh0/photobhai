@@ -33,7 +33,7 @@ export const viewport: Viewport = {
 };
 
 const toolPages = SITE_PAGES.filter(
-  (p) => p.group !== "home" && p.group !== "legal"
+  (p) => p.group !== "home" && p.group !== "legal" && p.group !== "blog"
 );
 const legalPages = SITE_PAGES.filter((p) => p.group === "legal");
 
@@ -68,9 +68,17 @@ export default function RootLayout({
               </span>
               <span>PhotoBhai</span>
             </Link>
-            <span className="rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-[#C8F542]">
-              100% Browser-Only
-            </span>
+            <nav aria-label="Main navigation" className="flex items-center gap-3 sm:gap-4">
+              <Link
+                href="/blog"
+                className="inline-flex min-h-[44px] items-center rounded-lg px-2.5 text-sm font-semibold text-white/90 hover:text-[#C8F542] underline-offset-4 hover:underline"
+              >
+                Guides
+              </Link>
+              <span className="hidden sm:inline-block rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-[#C8F542]">
+                100% Browser-Only
+              </span>
+            </nav>
           </div>
         </header>
 
@@ -107,6 +115,12 @@ export default function RootLayout({
                 </p>
               </div>
               <nav aria-label="Legal and info links" className="flex flex-wrap gap-4 text-xs">
+                <Link
+                  href="/blog"
+                  className="inline-flex min-h-[44px] items-center font-semibold text-[#C8F542] hover:underline underline-offset-2"
+                >
+                  Guides
+                </Link>
                 {legalPages.map((page) => (
                   <Link
                     key={page.slug}

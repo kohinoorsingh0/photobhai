@@ -11,6 +11,7 @@ export type PageGroup =
   | "photo-tools"
   | "pdf-tools"
   | "calculators"
+  | "blog"
   | "legal";
 
 export interface SitePageEntry {
@@ -22,6 +23,7 @@ export interface SitePageEntry {
   priority: number;
   changeFrequency: "weekly" | "monthly";
   badge?: string;
+  publishedAt?: string;
 }
 
 /**
@@ -583,6 +585,16 @@ export const SITE_PAGES: SitePageEntry[] = [
     group: "entrance",
     phase: 2,
     priority: 0.85,
+    changeFrequency: "weekly",
+  },
+  // Blog / Guides
+  {
+    slug: "/blog",
+    label: "Exam Photo & Signature Guides",
+    description: "Step-by-step guides to resize exam photos and signatures and avoid form rejection.",
+    group: "blog",
+    phase: 2,
+    priority: 0.7,
     changeFrequency: "weekly",
   },
 ];

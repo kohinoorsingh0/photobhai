@@ -67,6 +67,32 @@ export function toolMetadata({ title, description, slug }: ToolMetadataInput): M
   };
 }
 
+export function articleMetadata({
+  title,
+  description,
+  slug,
+  publishedAt,
+}: ToolMetadataInput & { publishedAt: string }): Metadata {
+  const url = canonicalUrl(slug);
+
+  return {
+    title,
+    description,
+    alternates: {
+      canonical: url,
+    },
+    openGraph: {
+      title,
+      description,
+      type: "article",
+      publishedTime: publishedAt,
+      authors: ["Kohinoor"],
+      url,
+      siteName: SITE_NAME,
+    },
+  };
+}
+
 export function faqJsonLd(faqs: FaqItem[]): Record<string, unknown> {
   return {
     "@context": "https://schema.org",
@@ -115,6 +141,47 @@ export function howToJsonLd({
       name: step.name,
       text: step.text,
     })),
+  };
+}
+
+export function articleJsonLd({
+  headline,
+  description,
+  slug,
+  datePublished,
+  dateModified,
+  authorName = "Kohinoor",
+}: {
+  headline: string;
+  description: string;
+  slug: string;
+  datePublished: string;
+  dateModified?: string;
+  authorName?: string;
+}): Record<string, unknown> {
+  const url = canonicalUrl(slug);
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline,
+    description,
+    author: {
+      "@type": "Person",
+      name: authorName,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: SITE_NAME,
+      url: SITE_URL,
+    },
+    datePublished,
+    dateModified: dateModified ?? datePublished,
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": url,
+    },
+    url,
   };
 }
 
