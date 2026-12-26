@@ -630,4 +630,15 @@ export const SITE_PAGES: SitePageEntry[] = [
     changeFrequency: "weekly",
     publishedAt: "2026-12-26",
   },
+  {
+    slug: "/blog/photo-size-kb-pixels-cm-explained",
+    label: "Photo Size in KB, Pixels & CM: Simple Guide for Exam Forms",
+    description:
+      "Confused by 20 KB, 140×60 pixels and 3.5×4.5 cm? A simple explanation of file size vs dimensions vs print size for exam form photos.",
+    group: "blog",
+    phase: 2,
+    priority: 0.7,
+    changeFrequency: "weekly",
+    publishedAt: "2026-12-26",
+  },
 ];
