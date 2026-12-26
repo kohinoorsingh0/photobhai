@@ -652,4 +652,15 @@ export const SITE_PAGES: SitePageEntry[] = [
     changeFrequency: "weekly",
     publishedAt: "2026-12-26",
   },
+  {
+    slug: "/blog/name-date-on-photo-guide",
+    label: "Name & Date on Photo: Which Exams Need It, How to Add It",
+    description:
+      "Some exams want your name and photo date printed on the photo, others reject it. Which exams need the strip and how to add it correctly.",
+    group: "blog",
+    phase: 2,
+    priority: 0.7,
+    changeFrequency: "weekly",
+    publishedAt: "2026-12-26",
+  },
 ];
