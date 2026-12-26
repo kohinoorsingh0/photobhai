@@ -685,4 +685,15 @@ export const SITE_PAGES: SitePageEntry[] = [
     changeFrequency: "weekly",
     publishedAt: "2026-12-26",
   },
+  {
+    slug: "/blog/photo-upload-failed-fixes",
+    label: "Photo Upload Failed in Exam Form? 8 Fixes That Work",
+    description:
+      "Upload button spinning, 'invalid file' error, size rejected — the 8 real causes of exam form photo upload failure and the fix for each.",
+    group: "blog",
+    phase: 2,
+    priority: 0.7,
+    changeFrequency: "weekly",
+    publishedAt: "2026-12-26",
+  },
 ];
